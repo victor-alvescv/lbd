@@ -433,12 +433,6 @@ td {
   align-items: start;
 }
 
-@media (max-width: 750px) {
-  .sorteador-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
 .panel {
   background: var(--gray);
   border: 1px solid var(--gray3);
@@ -1000,20 +994,318 @@ td {
   position: relative;
 }
 
-@media (max-width: 680px) {
-  .hero {
+/* ══════════════════════════════════════════
+     RESPONSIVE — TABLET
+  ══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .sorteador-layout {
     grid-template-columns: 1fr;
   }
   .hero-stats {
-    justify-content: flex-start;
+    gap: 1.2rem;
+  }
+}
+
+/* ══════════════════════════════════════════
+     RESPONSIVE — MOBILE
+  ══════════════════════════════════════════ */
+@media (max-width: 640px) {
+  /* ── Header ── */
+  header {
+    padding: 0 1rem;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .logo {
+    padding: 10px 0 8px;
+  }
+  .logo-text span:first-child {
+    font-size: 1.5rem;
+  }
+  .logo-text span:last-child {
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+  }
+  .logo-ball {
+    width: 34px;
+    height: 34px;
+  }
+  nav {
+    border-top: 1px solid var(--gray3);
+    padding: 6px 0;
+    justify-content: stretch;
+  }
+  .nav-btn {
+    flex: 1;
+    text-align: center;
+    font-size: 0.75rem;
+    padding: 7px 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Main ── */
+  main {
+    padding: 1.2rem 0.9rem 3rem;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 1.2rem;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    border-left-width: 3px;
   }
   .hero::after {
     display: none;
   }
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+  .hero p {
+    font-size: 0.8rem;
+  }
+  .hero-stats {
+    justify-content: flex-start;
+    gap: 1.4rem;
+  }
+  .hero-stat strong {
+    font-size: 1.8rem;
+  }
+  .hero-stat span {
+    font-size: 0.6rem;
+  }
+
+  /* ── Controls ── */
+  .controls {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .search-box {
+    min-width: 100%;
+  }
+  .sort-select {
+    width: 100%;
+  }
+
+  /* ── Table ── */
+  .table-wrapper {
+    border-radius: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    font-size: 0.8rem;
+    min-width: 540px;
+  }
   th {
-    padding: 10px 12px;
+    padding: 9px 10px;
+    font-size: 0.66rem;
   }
   td {
-    padding: 10px 12px;
+    padding: 8px 10px;
+  }
+  .player-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 0.78rem;
+  }
+  .player-name {
+    font-size: 0.84rem;
+  }
+  .stat-cell {
+    font-size: 0.9rem;
+  }
+
+  /* ── Section header ── */
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .section-sub {
+    font-size: 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  /* ── Sort sub-tabs ── */
+  .sort-tabs {
+    margin-bottom: 1rem;
+  }
+  .sort-tab {
+    font-size: 0.7rem;
+    padding: 8px 6px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Sorteador layout always stacks ── */
+  .sorteador-layout {
+    gap: 1rem;
+  }
+
+  /* ── Panel ── */
+  .panel {
+    padding: 1rem;
+  }
+  .panel-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.7rem;
+  }
+
+  /* ── Pote info bar ── */
+  .pote-info-bar {
+    font-size: 0.72rem;
+    padding: 7px 10px;
+    line-height: 1.5;
+  }
+
+  /* ── Pote header ── */
+  .pote-header {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .pote-badge {
+    font-size: 0.78rem;
+    padding: 2px 8px;
+  }
+  .pote-actions {
+    gap: 4px;
+  }
+  .pote-actions .btn {
+    font-size: 0.62rem;
+    padding: 4px 8px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── Pote add row ── */
+  .pote-add-row {
+    gap: 6px;
+    padding: 6px 8px;
+  }
+  .pote-add-row input {
+    font-size: 0.82rem;
+    padding: 6px 8px;
+  }
+
+  /* ── Pote chips ── */
+  .pote-chip {
+    font-size: 0.74rem;
+    padding: 3px 8px;
+  }
+
+  /* ── Mode buttons ── */
+  .mode-selector {
+    gap: 5px;
+  }
+  .mode-btn {
+    font-size: 0.9rem;
+    padding: 8px 4px;
+    min-width: 0;
+  }
+  .mode-btn small {
+    font-size: 0.55rem;
+  }
+
+  /* ── Name input ── */
+  .name-input-row {
+    gap: 6px;
+  }
+  .name-input-row input {
+    font-size: 0.84rem;
+    padding: 8px 10px;
+  }
+
+  /* ── Player tags ── */
+  .player-tag {
+    padding: 7px 10px;
+  }
+  .player-tag-name {
+    font-size: 0.82rem;
+  }
+
+  /* ── Players list ── */
+  .players-list {
+    max-height: 220px;
+  }
+
+  /* ── Result ── */
+  .result-area {
+    min-height: 120px;
+  }
+  .no-result span {
+    font-size: 2rem;
+  }
+  .no-result p {
+    font-size: 0.76rem;
+  }
+
+  /* ── Team cards ── */
+  .team-header {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+  .team-members {
+    padding: 8px 12px 12px;
+    gap: 5px;
+  }
+  .team-member {
+    font-size: 0.82rem;
+  }
+  .team-member-pote {
+    font-size: 0.6rem;
+  }
+
+  /* ── Leftover ── */
+  .leftover-section {
+    padding: 8px 12px;
+  }
+  .leftover-title {
+    font-size: 0.7rem;
+  }
+  .leftover-names {
+    font-size: 0.8rem;
+  }
+
+  /* ── Buttons full width in sorteador ── */
+  .sort-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .add-pote-btn {
+    font-size: 0.72rem;
+    padding: 9px;
+  }
+}
+
+/* ── Very small screens (< 380px) ── */
+@media (max-width: 380px) {
+  .logo-text span:first-child {
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+  }
+  .logo-ball {
+    width: 28px;
+    height: 28px;
+  }
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+  .hero-stat strong {
+    font-size: 1.5rem;
+  }
+  .hero-stats {
+    gap: 1rem;
+  }
+  .mode-btn small {
+    display: none;
+  }
+  .mode-btn {
+    font-size: 0.78rem;
+    padding: 8px 2px;
+  }
+  .sort-tab {
+    font-size: 0.62rem;
+    letter-spacing: 0;
   }
 }
