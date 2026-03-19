@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PELADA LBD</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <div class="logo-ball">
+          <svg
+            viewBox="0 0 44 44"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="22"
+              cy="22"
+              r="21"
+              fill="#cbe170"
+              stroke="#0a0a0a"
+              stroke-width="1"
+            />
+            <path
+              d="M22 1 C22 1 22 43 22 43"
+              stroke="#0a0a0a"
+              stroke-width="1.5"
+            />
+            <path
+              d="M1 22 C1 22 43 22 43 22"
+              stroke="#0a0a0a"
+              stroke-width="1.5"
+            />
+            <path
+              d="M5 10 C12 18 12 26 5 34"
+              stroke="#0a0a0a"
+              stroke-width="1.5"
+              fill="none"
+            />
+            <path
+              d="M39 10 C32 18 32 26 39 34"
+              stroke="#0a0a0a"
+              stroke-width="1.5"
+              fill="none"
+            />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span>PELADA LBD</span>
+          <span>Liga de Basquete de Dupla</span>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn active" onclick="showTab('stats')">
+          📊 Estatísticas
+        </button>
+        <button class="nav-btn" onclick="showTab('sorteador')">
+          🎲 Sorteador
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ════════════════ TAB: STATS ════════════════ -->
+      <div class="tab-content active" id="tab-stats">
+        <div class="hero">
+          <div>
+            <h1>ESTATÍSTICAS<br /><em>DA PELADA</em></h1>
+            <p>Temporada 2025–26 · Liga de Basquete de Dupla</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong id="hero-players">—</strong>
+              <span>Jogadores</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="hero-games">—</strong>
+              <span>Jogos</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="hero-avg">—</strong>
+              <span>PPG Médio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar jogador..."
+              oninput="renderTable()"
+            />
+          </div>
+          <select class="sort-select" id="sortSelect" onchange="renderTable()">
+            <option value="pts">Ordenar: Pontos</option>
+            <option value="ast">Ordenar: Assistências</option>
+            <option value="reb">Ordenar: Rebotes</option>
+            <option value="stl">Ordenar: Roubadas</option>
+            <option value="blk">Ordenar: Tocos</option>
+            <option value="gp">Ordenar: Jogos</option>
+            <option value="name">Ordenar: Nome (A-Z)</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 40px">#</th>
+                <th>JOGADOR</th>
+                <th>POS</th>
+                <th class="sorted" data-col="pts" onclick="sortBy('pts')">
+                  PTS <span class="sort-arrow">▼</span>
+                </th>
+                <th data-col="reb" onclick="sortBy('reb')">
+                  REB <span class="sort-arrow"></span>
+                </th>
+                <th data-col="ast" onclick="sortBy('ast')">
+                  AST <span class="sort-arrow"></span>
+                </th>
+                <th data-col="stl" onclick="sortBy('stl')">
+                  ROB <span class="sort-arrow"></span>
+                </th>
+                <th data-col="blk" onclick="sortBy('blk')">
+                  TOC <span class="sort-arrow"></span>
+                </th>
+                <th data-col="gp" onclick="sortBy('gp')">
+                  JGS <span class="sort-arrow"></span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ════════════════ TAB: SORTEADOR ════════════════ -->
+      <div class="tab-content" id="tab-sorteador">
+        <div style="margin-bottom: 1.5rem">
+          <div class="section-title">
+            SORTEADOR <span style="color: var(--lime)">DE TIMES</span>
+          </div>
+          <div class="section-sub">
+            Monte os potes e sorteie as equipes equilibradas
+          </div>
+        </div>
+
+        <!-- Sub-tabs -->
+        <div class="sort-tabs">
+          <button class="sort-tab active" onclick="showSortTab('potes', this)">
+            🪣 Modo Potes
+          </button>
+          <button class="sort-tab" onclick="showSortTab('livre', this)">
+            🎲 Sorteio Livre
+          </button>
+        </div>
+
+        <!-- ── MODO POTES ── -->
+        <div id="sort-potes" class="sort-subtab">
+          <div class="sorteador-layout">
+            <!-- LEFT -->
+            <div>
+              <div class="pote-info-bar">
+                💡 Cada time será formado por
+                <strong>1 jogador de cada pote</strong>. O número de times é
+                definido pelo pote com menos jogadores.
+              </div>
+
+              <div class="potes-wrapper" id="potesWrapper"></div>
+
+              <button
+                class="add-pote-btn"
+                onclick="addPote()"
+                style="margin-top: 0.8rem"
+              >
+                + ADICIONAR POTE
+              </button>
+
+              <div style="margin-top: 1rem">
+                <button
+                  class="btn btn-purple"
+                  onclick="sortearComPotes()"
+                  style="width: 100%; justify-content: center; padding: 12px"
+                >
+                  🎲 SORTEAR COM POTES
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT: Result -->
+            <div class="panel result-area" id="resultPainel">
+              <div class="panel-title"><span>🏆</span> Resultado</div>
+              <div class="no-result" id="noResultPotes">
+                <span>🪣</span>
+                <p>
+                  Preencha os potes e clique em<br /><strong
+                    >SORTEAR COM POTES</strong
+                  >
+                </p>
+              </div>
+              <div
+                class="teams-result"
+                id="teamsResultPotes"
+                style="display: none"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MODO LIVRE ── -->
+        <div id="sort-livre" class="sort-subtab" style="display: none">
+          <div class="sorteador-layout">
+            <!-- LEFT -->
+            <div>
+              <div class="panel">
+                <div class="panel-title"><span>👥</span> Jogadores</div>
+                <div class="name-input-row">
+                  <input
+                    type="text"
+                    id="nameInput"
+                    placeholder="Nome do jogador..."
+                    onkeydown="if(event.key==='Enter') addPlayer()"
+                  />
+                  <button class="btn btn-lime" onclick="addPlayer()">
+                    + ADD
+                  </button>
+                </div>
+                <div class="player-count" id="playerCount">
+                  0 jogadores na lista
+                </div>
+                <div class="players-list" id="playersList"></div>
+                <div
+                  style="
+                    margin-top: 1rem;
+                    display: flex;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                  "
+                >
+                  <button
+                    class="btn btn-outline"
+                    onclick="clearPlayers()"
+                    style="font-size: 0.75rem"
+                  >
+                    🗑 Limpar tudo
+                  </button>
+                  <button
+                    class="btn btn-outline"
+                    onclick="addFromStatsLivre()"
+                    style="font-size: 0.75rem"
+                  >
+                    📋 Importar da lista
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-top: 1rem">
+                <div class="panel-title"><span>⚙️</span> Tamanho dos Times</div>
+                <div class="mode-selector">
+                  <div
+                    class="mode-btn active"
+                    data-mode="2"
+                    onclick="setMode(this, 2)"
+                  >
+                    DUPLAS<small>2 por time</small>
+                  </div>
+                  <div
+                    class="mode-btn"
+                    data-mode="3"
+                    onclick="setMode(this, 3)"
+                  >
+                    TRIOS<small>3 por time</small>
+                  </div>
+                  <div
+                    class="mode-btn"
+                    data-mode="4"
+                    onclick="setMode(this, 4)"
+                  >
+                    QUARTETOS<small>4 por time</small>
+                  </div>
+                  <div
+                    class="mode-btn"
+                    data-mode="5"
+                    onclick="setMode(this, 5)"
+                  >
+                    QUINTETOS<small>5 por time</small>
+                  </div>
+                </div>
+                <button
+                  class="btn btn-purple"
+                  onclick="sortearTimes()"
+                  style="width: 100%; justify-content: center; padding: 12px"
+                >
+                  🎲 SORTEAR TIMES
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="panel result-area">
+              <div class="panel-title"><span>🏆</span> Resultado</div>
+              <div class="no-result" id="noResult">
+                <span>🏀</span>
+                <p>
+                  Adicione jogadores e clique em<br /><strong
+                    >SORTEAR TIMES</strong
+                  >
+                </p>
+              </div>
+              <div
+                class="teams-result"
+                id="teamsResult"
+                style="display: none"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
